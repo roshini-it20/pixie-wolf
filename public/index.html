@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roshini Raja — Somewhere between magic and memory</title>
+<meta name="description" content="Photographs and reels of small wonders: snails, spider webs, wildflowers, rivers and quiet shorelines from Kerala and Tamil Nadu, by Roshini Raja (@pixie_wolf_).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080c0a;--bg2:#0e1511;--ink:#eef1ea;--mute:#9fab9f;--leaf:#9cc98a;--line:rgba(238,241,234,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(5vw,16px);background:linear-gradient(var(--bg) 0%,rgba(8,12,10,0) 100%)}
+.brand{font-family:"Cormorant Garamond",serif;font-size:24px;font-style:italic;text-decoration:none;letter-spacing:.01em}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--mute);padding:10px 0;display:inline-block}
+nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#13211a 0%,var(--bg) 62%);touch-action:pan-y;cursor:grab;user-select:none}
+.hero.drag{cursor:grabbing}
+.stage{position:absolute;inset:0;perspective:1300px;perspective-origin:50% 50%}
+.sphere{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.tile{position:absolute;transform-style:preserve-3d;border:0;padding:0;background:#111;cursor:pointer;border-radius:3px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:filter .25s}
+.tile img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tile:hover,.tile:focus-visible{filter:brightness(1.18);outline:1px solid var(--leaf)}
+.core{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center;padding:0 6vw}
+.core h1{margin:0;font-family:"Cormorant Garamond",serif;font-weight:400;font-style:italic;font-size:clamp(40px,7.4vw,96px);line-height:1;text-wrap:balance;text-shadow:0 4px 40px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6)}
+.who{position:absolute;left:max(5vw,16px);bottom:28px;display:flex;gap:14px;align-items:flex-start;max-width:340px;pointer-events:none}
+.who img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line);background:var(--bg2)}
+.who b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:500;line-height:1.1}
+.who p{margin:4px 0 0;font-size:13px;color:var(--mute);line-height:1.5}
+.hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-size:13px;color:var(--mute);display:flex;align-items:center;gap:10px;pointer-events:none}
+.hint:before{content:"";width:34px;height:1px;background:var(--mute)}
+.note{position:absolute;right:max(5vw,16px);bottom:30px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;color:var(--mute);pointer-events:none}
+.band{padding:clamp(56px,8vw,110px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,4.6vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.lede{color:var(--mute);max-width:60ch;margin:0 0 40px}
+.status{color:var(--mute);padding:40px 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{display:block;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit;cursor:pointer;font:inherit}
+.card figure{margin:0}
+.card .ph{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--bg2)}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover img,.card:focus-visible img{transform:scale(1.045)}
+.card:focus-visible{outline:2px solid var(--leaf);outline-offset:4px}
+.card figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 2px 0;align-items:baseline}
+.card .t{font-family:"Cormorant Garamond",serif;font-size:22px;font-style:italic;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .m{font-size:13px;color:var(--mute);white-space:nowrap}
+.reel{font-size:12px;color:var(--bg);background:var(--leaf);border-radius:20px;padding:1px 8px;margin-left:6px;font-style:normal;font-family:Manrope,sans-serif;vertical-align:middle}
+.play{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;background:rgba(8,12,10,.6);display:grid;place-items:center;font-size:12px}
+.more{display:block;margin:36px auto 0;min-height:48px;padding:0 26px;border-radius:40px;border:1px solid var(--line);background:none;color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
+.more:hover,.more:focus-visible{border-color:var(--leaf);color:var(--leaf)}
+.about{background:var(--bg2);border-block:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,6vw,90px);align-items:center}
+.about .pic{aspect-ratio:1;border-radius:50%;overflow:hidden;max-width:360px;border:1px solid var(--line);background:var(--bg)}
+.about .pic img{width:100%;height:100%;object-fit:cover}
+.about p{font-size:17px;max-width:60ch}
+.about blockquote{margin:0 0 22px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(28px,3.4vw,42px);line-height:1.15}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:40px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
+.btn:hover,.btn:focus-visible{background:var(--leaf)}
+.small{font-size:13px;color:var(--mute)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,8,6,.94);display:none;grid-template-columns:minmax(0,1fr);place-items:center;padding:64px 16px 24px}
+.lb.on{display:grid}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:min(92vw,900px)}
+.lb img,.lb video{max-width:100%;max-height:72svh;border-radius:4px;object-fit:contain;background:#000}
+.lb figcaption{text-align:center;max-width:60ch}
+.lb .t{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;line-height:1.25;white-space:pre-line;max-height:7.5em;overflow:auto}
+.lb .m{color:var(--mute);font-size:14px;margin:4px 0 10px}
+.lb .ig{color:var(--leaf);font-size:14px}
+.x,.nav-b{position:absolute;background:rgba(238,241,234,.08);border:1px solid var(--line);color:var(--ink);width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:22px;line-height:1;display:grid;place-items:center}
+.x{top:14px;right:14px}.prev{left:14px;top:50%}.next{right:14px;top:50%}
+.x:focus-visible,.nav-b:focus-visible{outline:2px solid var(--leaf)}
+[hidden]{display:none!important}
+.eyebrow{display:block;font:600 12px/1.4 Manrope,sans-serif;font-style:normal;letter-spacing:.26em;text-transform:uppercase;color:var(--leaf);margin-bottom:22px}
+.core h1 em{color:var(--leaf)}
+.kicker{font:600 12px/1.4 Manrope,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--leaf);margin:0 0 16px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:-14px 0 44px;padding:0;list-style:none;font-size:13px;color:var(--mute);letter-spacing:.04em}
+.stats b{display:block;color:var(--ink);font:500 34px/1 "Cormorant Garamond",serif;letter-spacing:0;margin-bottom:4px}
+.interlude{text-align:center;padding-block:clamp(80px,12vw,160px)}
+.interlude p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(32px,4.8vw,60px);line-height:1.12;max-width:20ch;margin:0 auto;text-wrap:balance}
+.interlude p span{color:var(--leaf)}
+.interlude cite{display:block;margin-top:22px;font:13px Manrope,sans-serif;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
+.about h2{margin-bottom:22px}
+.places{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.places ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;line-height:1.6}
+.places li:not(:last-child):after{content:"·";margin:0 12px;color:var(--leaf);font-style:normal}
+.places li small{font:12px Manrope,sans-serif;color:var(--mute);margin-left:6px;font-style:normal}
+footer h2 em{color:var(--leaf)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  nav ul{gap:14px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .about .wrap{grid-template-columns:minmax(0,1fr)}
+  .about .pic{max-width:200px}
+  .note,.hint{display:none}
+  .who{bottom:22px;right:16px;max-width:none}
+  .prev,.next{top:auto;bottom:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img{transition:none}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#top" id="brand">pixie_wolf_</a>
+  <ul>
+    <li><a href="#work">Field notes</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="https://www.instagram.com/pixie_wolf_/" target="_blank" rel="noopener">Instagram</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top" aria-label="Rotating sphere of photographs">
+  <div class="stage"><div class="sphere" id="sphere"></div></div>
+  <div class="core"><h1><span class="eyebrow">A field journal by Roshini Raja</span>Somewhere between <em>magic</em> and&nbsp;<em>memory</em></h1></div>
+  <div class="who">
+    <img id="avatar" alt="Roshini Raja" hidden>
+    <div><b>Roshini Raja</b><p>Small wonders, kept on camera: snails, spider webs, wildflowers and quiet shorelines, from Kerala and Tamil Nadu.</p></div>
+  </div>
+  <div class="hint">Drag to wander</div>
+  <div class="note" id="note">small wonders</div>
+</header>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <p class="kicker" data-reveal>Field notes</p>
+    <h2 data-reveal>Every frame began as a pause</h2>
+    <p class="lede" data-reveal>Something small asked to be noticed, so I stopped. These are the moments I kept, newest first. Tap any one to step inside.</p>
+    <ul class="stats" id="stats" hidden></ul>
+    <p class="status" id="status" role="status">Gathering the frames…</p>
+    <div class="grid" id="grid"></div>
+    <button class="more" id="more" hidden>Show more</button>
+  </div>
+</section>
+
+<section class="band interlude" aria-label="A note">
+  <div class="wrap" data-reveal>
+    <p>Not every journey needs a destination. <span>Some are meant to be felt.</span></p>
+    <cite>From my notes, November 2026</cite>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div class="pic"><img id="avatar2" alt="Roshini Raja" hidden></div>
+    <div>
+      <p class="kicker" data-reveal>The pixie &amp; the wolf</p>
+      <h2 data-reveal>I notice little things, then I keep them</h2>
+      <p data-reveal>I'm Roshini. I photograph what most people walk past: a snail on its slow morning errand, a web holding the last of the light, one sunflower turned the other way. Most of it is shot on my phone, which goes to show you don't need much to catch magic, only the patience to stop.</p>
+      <p data-reveal>My reels set these moments to music, so they feel the way the place felt: the hush of Kodaikanal mist, waves at Kappadu, a river humming near Seelayampatti.</p>
+      <ul class="tags" data-reveal><li>Nature &amp; macro</li><li>Little creatures</li><li>Wildflowers</li><li>Seascapes</li><li>Reels with music</li><li>Mobile photography</li></ul>
+      <div class="places" id="places" hidden data-reveal><p class="kicker">Where the frames were found</p><ul id="placeList"></ul></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <h2 data-reveal>Let's catch a little <em>magic</em> together</h2>
+      <p class="small" data-reveal>Collaborations, prints, or a slow walk with a camera. My inbox on Instagram is always open.</p>
+    </div>
+    <a class="btn" href="https://www.instagram.com/pixie_wolf_/" target="_blank" rel="noopener">Say hello to @pixie_wolf_ →</a>
+  </div>
+  <div class="wrap"><p class="small" style="margin-top:48px">© <span id="yr"></span> Roshini Raja · Made of light, leaves and a little magic</p></div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" id="lbx" aria-label="Close">×</button>
+  <button class="nav-b prev" id="lbp" aria-label="Previous">‹</button>
+  <figure>
+    <img id="lbi" alt="" hidden>
+    <video id="lbv" controls playsinline hidden></video>
+    <figcaption><div class="t" id="lbt"></div><div class="m" id="lbm"></div><a class="ig" id="lbl" target="_blank" rel="noopener">View on Instagram ↗</a></figcaption>
+  </figure>
+  <button class="nav-b next" id="lbn" aria-label="Next">›</button>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+// caption lines without hashtags or "." spacer lines
+const clean=s=>(s||'').split('\n').map(l=>l.replace(/#[\p{L}\p{N}_]+/gu,'').trim()).filter(l=>l&&!/^[.\s…]+$/.test(l));
+// captions with words become the title; emoji-only ones become "Nº 212 🌻" (numbered oldest = 1)
+const title=p=>{const l=clean(p.caption)[0]||'';
+  if(/\p{L}{2}/u.test(l))return l.length>46?l.slice(0,44).trimEnd()+'…':l;
+  const no='Nº '+(P.length-P.indexOf(p));return l&&l.length<=12?no+' '+l:no};
+$('yr').textContent=new Date().getFullYear();
+
+let P=[],shown=0;const PAGE=12;
+const grid=$('grid'),status=$('status'),more=$('more');
+
+function cardHTML(p,i){
+  const badge=p.type==='reel'?'<span class="reel">Reel</span>':'';
+  const n=p.items?p.items.length:0;
+  const play=p.video?'<span class="play" aria-hidden="true">▶</span>':n>1?`<span class="play" aria-hidden="true">${n}</span>`:'';
+  return `<button class="card" data-i="${i}" aria-label="Open ${esc(title(p))}"><figure><div class="ph"><img src="${esc(p.image)}" alt="${esc(title(p))}" loading="lazy" referrerpolicy="no-referrer">${play}</div><figcaption><span class="t">${esc(title(p))}${badge}</span><span class="m">${fmt(p.date)}</span></figcaption></figure></button>`;
+}
+function renderMore(){
+  const end=Math.min(P.length,shown+PAGE);
+  grid.insertAdjacentHTML('beforeend',P.slice(shown,end).map((p,k)=>cardHTML(p,shown+k)).join(''));
+  shown=end;more.hidden=shown>=P.length;
+}
+
+/* sphere */
+const sphere=$('sphere'),hero=document.querySelector('.hero');
+const N=34,tiles=[],pts=[];
+let R=300;
+function buildSphere(){
+  const pool=P.filter(p=>p.image);if(!pool.length)return;
+  for(let k=0;k<N;k++){
+    const y=1-(k+.5)/N*2,r=Math.sqrt(1-y*y),th=k*2.399963;
+    const idx=pool.length>=N?Math.floor(k*pool.length/N):k%pool.length;
+    pts.push({x:Math.cos(th)*r,y,z:Math.sin(th)*r,p:pool[idx],i:P.indexOf(pool[idx]),s:.78+((k*37)%10)/22});
+  }
+  sphere.innerHTML=pts.map((p,k)=>`<button class="tile" data-i="${p.i}" aria-label="Open ${esc(title(p.p))}" tabindex="${k<8?0:-1}"><img src="${esc(p.p.image)}" alt="" referrerpolicy="no-referrer"></button>`).join('');
+  sphere.querySelectorAll('.tile').forEach(el=>tiles.push(el));
+  layout();
+  requestAnimationFrame(frame);
+}
+function layout(){
+  if(!tiles.length)return;
+  const w=hero.clientWidth,h=hero.clientHeight;
+  R=Math.min(w*.46,h*.4,440);
+  const base=R*.36;
+  pts.forEach((p,k)=>{
+    const ar=p.p.type==='reel'?.75:1,sz=base*p.s;
+    const lat=Math.asin(p.y),lon=Math.atan2(p.x,p.z),el=tiles[k];
+    el.style.width=sz*ar+'px';el.style.height=sz+'px';
+    el.style.transform=`translate(-50%,-50%) rotateY(${lon}rad) rotateX(${-lat}rad) translateZ(${R}px)`;
+  });
+}
+new ResizeObserver(layout).observe(hero);
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const AUTO=reduce?0:.0022;
+let ax=-.18,ay=0,vx=0,vy=AUTO,dragging=false,lx=0,ly=0,moved=0;
+function frame(){
+  if(!dragging){ay+=vy;ax+=vx;vy+=(AUTO-vy)*.02;vx*=.94;ax+=(-.18-ax)*.01}
+  ax=Math.max(-1,Math.min(1,ax));
+  sphere.style.transform=`rotateX(${ax}rad) rotateY(${ay}rad)`;
+  const cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
+  for(let k=0;k<tiles.length;k++){
+    const p=pts[k],z1=-p.x*sy+p.z*cy,z2=p.y*sx+z1*cx;
+    tiles[k].style.opacity=(.18+.82*Math.max(0,(z2+1)/2)**1.6).toFixed(3);
+    tiles[k].style.pointerEvents=z2>-.1?'auto':'none';
+  }
+  requestAnimationFrame(frame);
+}
+hero.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;dragging=true;moved=0;lx=e.clientX;ly=e.clientY;vx=vy=0;hero.classList.add('drag')});
+addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);vy=dx*.005;vx=-dy*.005;ay+=vy;ax+=vx});
+addEventListener('pointerup',()=>{if(!dragging)return;dragging=false;hero.classList.remove('drag')});
+addEventListener('pointercancel',()=>{dragging=false;hero.classList.remove('drag')});
+
+/* lightbox */
+const lb=$('lb'),lbi=$('lbi'),lbv=$('lbv'),lbt=$('lbt'),lbm=$('lbm'),lbl=$('lbl');
+let cur=0,sub=0,lastFocus=null;
+// s = index inside a carousel; -1 means its last item
+function show(i,s=0){
+  cur=(i+P.length)%P.length;const p=P[cur],it=p.items&&p.items.length?p.items:null;
+  sub=it?(s<0?it.length-1:Math.min(s,it.length-1)):0;
+  const m=it?it[sub]:p;
+  lbv.pause();
+  if(m.video){lbi.hidden=true;lbv.hidden=false;lbv.src=m.video;lbv.poster=m.image}
+  else{lbv.hidden=true;lbv.removeAttribute('src');lbi.hidden=false;lbi.src=m.image;lbi.alt=title(p)}
+  lbt.textContent=clean(p.caption).join('\n')||title(p);
+  lbm.textContent=fmt(p.date)+(p.type==='reel'?' · Reel':'')+(it&&it.length>1?` · ${sub+1} / ${it.length}`:'');
+  lbl.href=p.link;
+}
+// arrows step through a carousel's items first, then on to the next post
+function step(d){const it=P[cur].items;if(it&&sub+d>=0&&sub+d<it.length)show(cur,sub+d);else show(cur+d,d<0?-1:0)}
+function open(i){lastFocus=document.activeElement;show(i);lb.classList.add('on');$('lbx').focus()}
+function close(){lb.classList.remove('on');lbv.pause();lbv.removeAttribute('src');lbv.load();if(lastFocus)lastFocus.focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('.tile,.card');if(!b)return;if(b.classList.contains('tile')&&moved>6)return;open(+b.dataset.i)});
+$('lbx').onclick=close;$('lbp').onclick=()=>step(-1);$('lbn').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{
+  if(!lb.classList.contains('on'))return;
+  if(e.key==='Escape')close();
+  if(e.key==='ArrowLeft')step(-1);
+  if(e.key==='ArrowRight')step(1);
+  if(e.key==='Tab'){ // keep focus inside the viewer
+    const f=[...lb.querySelectorAll('button,a[href],video')].filter(x=>!x.hidden),a=f[0],z=f[f.length-1];
+    if(!lb.contains(document.activeElement)||(e.shiftKey&&document.activeElement===a)){e.preventDefault();(e.shiftKey?z:a).focus()}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  }
+});
+more.onclick=renderMore;
+
+/* load everything from our own server */
+fetch('/api/feed').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  P=d.posts||[];
+  const pic=d.profile&&d.profile.profile_picture_url;
+  if(pic)['avatar','avatar2'].forEach(id=>{const im=$(id);im.referrerPolicy='no-referrer';im.src=pic;im.hidden=false});
+  if(d.profile&&d.profile.username)$('brand').textContent=d.profile.username;
+  if(!P.length){status.textContent='Nothing here yet. The first frame is on its way.';return}
+  status.hidden=true;
+  $('note').textContent=P.length+' small wonders';
+  const pl=places(),n=t=>P.filter(p=>p.type===t).length;
+  const st=[[P.length,'frames'],[n('reel'),'reels'],[pl.length,'places'],[new Date(P[P.length-1].date).getFullYear(),'first frame']];
+  $('stats').innerHTML=st.filter(x=>x[0]).map(([v,l])=>`<li><b>${v}</b>${l}</li>`).join('');$('stats').hidden=false;
+  if(pl.length){$('placeList').innerHTML=pl.map(x=>`<li>${esc(x.n)}<small>${x.r}</small></li>`).join('');$('places').hidden=false}
+  renderMore();buildSphere();
+}).catch(()=>{status.textContent='The frames are resting for a moment. Please come back soon.'});
+
+/* places named in captions, e.g. "Kappadu Beach, Kerala" */
+function places(){
+  const m=new Map();
+  for(const p of P)for(const l of (p.caption||'').split('\n')){
+    const x=l.trim().length<60&&l.trim().match(/^(.+?),\s*(kerala|tamil\s*nadu)\.?$/i);
+    if(x){const k=x[1].trim().toLowerCase();if(!m.has(k))m.set(k,{n:x[1].trim(),r:/kerala/i.test(x[2])?'Kerala':'Tamil Nadu'})}
+  }
+  return[...m.values()];
+}
+
+/* gentle fade-in while reading */
+if(!reduce&&'IntersectionObserver'in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('[data-reveal]').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+name = "instagram-portfolio"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# Create with: npx wrangler kv namespace create TOKENS   then paste the id below
+[[kv_namespaces]]
+binding = "TOKENS"
+id = "4068ca906d5c48ef883183122477aa68"
+
+[triggers]
+crons = ["0 * * * *"]
+
+[vars]
+CACHE_MINUTES = "60"
