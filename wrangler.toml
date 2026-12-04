@@ -17,3 +17,12 @@ crons = ["0 * * * *"]
 
 [vars]
 CACHE_MINUTES = "60"
+
+# Branch previews (non-main pushes run `wrangler preview`).
+# They share the live KV so previews show the real feed; the token they may refresh is the same one the hourly cron refreshes.
+[previews.vars]
+CACHE_MINUTES = "60"
+
+[[previews.kv_namespaces]]
+binding = "TOKENS"
+id = "4068ca906d5c48ef883183122477aa68"
